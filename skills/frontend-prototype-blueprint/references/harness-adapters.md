@@ -2,11 +2,11 @@
 
 Contents: 1. Install / discovery paths · 2. Capability mapping · 3. Subagents without a native tool · 4. Browser and screenshots · 5. Quotas
 
-The skill uses only portable Agent Skills frontmatter (`name`, `description`, `compatibility`, `metadata`), so SKILL.md-compatible harnesses are expected to load it. Verify on first use that it appears in the harness's skill list. Activation is by description. Do not rely on slash commands.
+The skill uses only portable Agent Skills frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`), so SKILL.md-compatible harnesses are expected to load it. Verify on first use that it appears in the harness's skill list. Activation is by description. Do not rely on slash commands.
 
 ## 1. Install / discovery paths
 
-The canonical copy lives in `.agents/skills/frontend-prototype-blueprint/`. Other locations link to it.
+The easiest install is `npx skills add anuragK2048/frontend-prototype-blueprint`, which detects your agents and links the skill into the right folders. For a manual install, keep one canonical copy (for example `.agents/skills/frontend-prototype-blueprint/`) and link other locations to it.
 
 | Harness | Project path | User path | Notes |
 |---|---|---|---|
@@ -51,14 +51,15 @@ If a verb has no mapping, use §3 or §4, or `references/orchestration.md` §9 (
 Headless CLIs can act as workers. Each one is a background process writing only its own output files. Keep their logs inside the blueprint root:
 
 ```bash
-mkdir -p docs/blueprint/run-logs
-claude -p "$(cat /tmp/briefs/api.md)"      > docs/blueprint/run-logs/api.out 2>&1 &
-codex exec "$(cat /tmp/briefs/domain.md)"  > docs/blueprint/run-logs/domain.out 2>&1 &
-gemini -p "$(cat /tmp/briefs/realtime.md)" > docs/blueprint/run-logs/realtime.out 2>&1 &
+# ROOT = blueprint root; BRIEFS = a scratch folder outside the repo holding the filled briefs
+mkdir -p "$ROOT/run-logs"
+claude -p "$(cat "$BRIEFS/api.md")"      > "$ROOT/run-logs/api.out" 2>&1 &
+codex exec "$(cat "$BRIEFS/domain.md")"  > "$ROOT/run-logs/domain.out" 2>&1 &
+gemini -p "$(cat "$BRIEFS/realtime.md")" > "$ROOT/run-logs/realtime.out" 2>&1 &
 wait
 ```
 
-- Keep filled briefs in a temp or scratch folder outside the repo.
+- Use whichever headless agent CLIs you have; the three above are examples. Keep filled briefs in a temp or scratch folder outside the repo.
 - Check each CLI's `--help` for the flags that allow non-interactive file edits.
 - Use a separate git worktree when ownership cannot be guaranteed.
 - Never put secrets in a prompt.
@@ -86,9 +87,10 @@ Playwright CLI fallback (public pages; the user signs in themselves for private 
 ```bash
 npx playwright screenshot --viewport-size=1440,900 --full-page https://example.com shot.png
 # session file goes to a temp dir OUTSIDE the repo; delete it afterwards
-npx playwright open --save-storage=/tmp/blueprint-auth.json https://app.example.com
-npx playwright screenshot --load-storage=/tmp/blueprint-auth.json --viewport-size=1440,900 https://app.example.com/x shot.png
-rm /tmp/blueprint-auth.json
+AUTH="$(mktemp -d)/blueprint-auth.json"
+npx playwright open --save-storage="$AUTH" https://app.example.com
+npx playwright screenshot --load-storage="$AUTH" --viewport-size=1440,900 https://app.example.com/x shot.png
+rm "$AUTH"
 ```
 
 Check `npx playwright screenshot --help` for the flags your version supports.

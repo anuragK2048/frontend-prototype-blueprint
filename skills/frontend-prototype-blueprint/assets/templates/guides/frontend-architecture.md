@@ -37,7 +37,7 @@
 
 | Prototype (CMP / file) | Production module | Notes |
 |---|---|---|
-| {{CMP-run-header / screens/run.js}} | {{features/run/RunHeader.tsx}} | {{…}} |
+| {{CMP-project-header / screens/project.js}} | {{features/project/ProjectHeader.tsx}} | {{…}} |
 
 Drop the prototype-only pieces: the ribbon, the global demo state and `current-backend` mode. Keep the fixtures and the simulator as test and mock assets.
 

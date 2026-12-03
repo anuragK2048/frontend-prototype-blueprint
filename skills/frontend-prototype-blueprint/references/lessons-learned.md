@@ -16,7 +16,7 @@ Skim once at P0. Return when something fails. Each row is a real failure and the
 
 | Failure seen | Rule |
 |---|---|
-| Spec claims were wrong: attachments assumed to reach the model, a time limit assumed to be enforced, chat costs assumed to be metered | Resolve `UNVERIFIED` items that change UI copy or behaviour before publishing |
+| Spec claims were wrong: uploads assumed to be processed, a time limit assumed to be enforced, usage assumed to be metered | Resolve `UNVERIFIED` items that change UI copy or behaviour before publishing |
 | Auth looked enforced, but an early return before the check made it dead code | Prove security checks are reachable; record current and intended behaviour separately |
 | Two sections contradicted each other (a panel hidden on one screen vs "always available") | In P4, search the spec for each shared component across sections |
 | A specified muted-text colour failed WCAG AA | Run `scripts/contrast_check.py` on every text token in both themes |
@@ -39,7 +39,7 @@ Skim once at P0. Return when something fails. Each row is a real failure and the
 | Every non-live scenario showed the live scenario's numbers; one screen showed another scenario's report | Isolate fixtures per scenario by ID; QA checks isolation |
 | A single 5k-line app file made owners queue behind each other | Split files per owner in round 0 |
 | Screen source and QA screenshots shared a folder name, so a checker skipped the source | Keep QA output under `prototype/qa/` only |
-| 3D views didn't get live nodes until a filter changed | Give visualisations an `update(delta)` API from round 0 and drive it from the simulator |
+| Charts and canvas views didn't show live data until a filter changed | Give visualisations an `update(delta)` API from round 0 and drive it from the simulator |
 | QA judged a stale build (cached CSS, builders still running) | Cache-busting URL, build stamp, QA only after the builders finish |
 | The demo ribbon clipped its own buttons at 1440 px | Size prototype chrome for 1280 px; QA it like any other UI |
 | Live re-renders reset scroll and focus and remounted canvases | Patch the DOM in place; key the lists |

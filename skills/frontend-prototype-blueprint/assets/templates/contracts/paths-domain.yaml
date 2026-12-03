@@ -27,14 +27,14 @@ projects_item:
   get:
     operationId: projects.get
     tags: [projects]
-    summary: Get one project with its latest run summary
+    summary: Get one project with its latest activity summary
     x-status: partial
     x-source: "{{src/path/to/router.py:LINE}}"
     x-gaps: [GAP-B02]
-    x-notes: "Exists today without `latest_run`; add `latest_run` (nullable RunSummary)."
-    x-ui: [SCR-02, CMP-run-header]
+    x-notes: "Exists today without `latest_activity`; add `latest_activity` (nullable ActivitySummary)."
+    x-ui: [SCR-02, CMP-project-header]
     x-client: {kind: query, cacheKey: [projects, "{project_id}"], staleMs: 15000, retry: true, invalidates: []}
-    x-fallback: "Resolve the run id from the client cache; show 'run link unavailable' otherwise."
+    x-fallback: "Hide the latest-activity line and show 'activity unavailable' until GAP-B02 closes."
     parameters:
       - {name: project_id, in: path, required: true, schema: {type: string, format: uuid}}
     responses:

@@ -1,9 +1,12 @@
 ---
 name: frontend-prototype-blueprint
 description: Turns an existing codebase or a requirements brief into an evidence-backed frontend blueprint plus a runnable mock-data UI prototype. Analyses the backend API, data model, realtime events and current UI; optionally researches comparable products in a browser with screenshots; writes a UI/UX spec; builds the prototype through parallel builder and QA rounds; and writes a frontend-driven API contract (OpenAPI/AsyncAPI marked exists/partial/proposed), a gap register, ADRs, a traceability matrix and backend/frontend implementation guides so later agents can build production end to end. Uses parallel subagents when the harness has them and sequential work otherwise. Use when asked to design, redesign or rebuild a product's frontend or UI/UX, create mockups or a clickable prototype from a backend, write a frontend spec or a UI-driven API contract, or plan the path from prototype to production. Not for single-screen tweaks or small UI fixes.
+license: MIT
 compatibility: Needs file read/write and a shell with Python 3.9+. Optional but recommended - subagent support, browser automation that saves screenshots, Node.js 22.12+ for syntax checks, PyYAML (required for YAML contract checks) and Pillow (contact sheets).
 metadata:
   version: "1.1.0"
+  author: "anuragK2048"
+  repository: "https://github.com/anuragK2048/frontend-prototype-blueprint"
   outputs: "docs/blueprint (spec, inspiration, prototype, contracts, gaps, ADRs, traceability, guides)"
 ---
 
@@ -20,6 +23,11 @@ This skill produces a **blueprint**: documents plus a runnable mock-data prototy
 - **Gap priority** is `blocker` / `major` / `minor`.
 - **QA severity** is `S1` (broken or misleading) / `S2` (spec gap) / `S3` (polish).
 - **Build round** R0–R2 is a prototype build iteration. **QA pass** N is one QA review.
+
+**When not to use:**
+- Single-screen tweaks, small UI fixes, copy changes or styling bugs: edit the code directly.
+- Production frontend implementation: this skill stops at the blueprint and mock prototype.
+- Backend-only work with no UI impact, or pure design-system/token work without product screens.
 
 ## 1. Pick the mode first
 
@@ -159,9 +167,9 @@ Copy this checklist into `run-log.md` and keep it ticked. P1 and P3 can run conc
 | Requirement | `FR-001` (keep the project's IDs) or `REQ-001` | product spec / `spec/03`, `spec/04` | traceability |
 | Workflow | `WF-03` | `spec/03-workflows.md` headings | spec, traceability |
 | Screen | `SCR-04` | `## N. SCR-04 Name` in `spec/04-feature-specs.md` | prototype `data-screen="SCR-04"`, traceability, `x-ui` |
-| Component | `CMP-run-header` (lower-kebab) | traceability rows | prototype `data-cmp="CMP-run-header"`, `x-ui` |
-| Operation | `runs.get_status` (`<domain>.<verb_object>`) | contract `operationId` / AsyncAPI operation key | `ds.call(...)`, contract-meta, traceability, guides |
-| Event | `TRACE_SPAN_EVENT` | contract `x-event` / AsyncAPI message key | `ds.subscribe(...)`, traceability |
+| Component | `CMP-project-header` (lower-kebab) | traceability rows | prototype `data-cmp="CMP-project-header"`, `x-ui` |
+| Operation | `projects.get` (`<domain>.<verb_object>`) | contract `operationId` / AsyncAPI operation key | `ds.call(...)`, contract-meta, traceability, guides |
+| Event | `PROJECT_UPDATED` | contract `x-event` / AsyncAPI message key | `ds.subscribe(...)`, traceability |
 | Gap | `GAP-B04` backend, `GAP-F02` frontend/infra | first column of a `gaps.md` table | anywhere, `x-gaps` |
 | ADR | `ADR-0007` | `<adr dir>/0007-title.md` | anywhere |
 | Pattern | `I-12` | `spec/01` pattern table | spec |

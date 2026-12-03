@@ -3,12 +3,13 @@
 ProjectStatus:
   type: string
   enum: [draft, active, archived]
-RunSummary:
+ActivitySummary:
   type: object
-  required: [id, status]
+  required: [id, kind, at]
   properties:
     id: {type: string, format: uuid}
-    status: {type: string, description: "Mirror the backend run-status enum exactly"}
+    kind: {type: string, description: "Mirror the backend activity-kind enum exactly"}
+    at: {type: string, format: date-time}
 Project:
   type: object
   required: [id, title, status, updated_at]
@@ -17,10 +18,10 @@ Project:
     title: {type: string, maxLength: 255}
     status: {$ref: "#/ProjectStatus"}
     updated_at: {type: string, format: date-time}
-    latest_run:
+    latest_activity:
       description: "Proposed by GAP-B02 (absent in the current backend)"
       anyOf:
-        - {$ref: "#/RunSummary"}
+        - {$ref: "#/ActivitySummary"}
         - {type: "null"}
 ProjectPage:
   type: object

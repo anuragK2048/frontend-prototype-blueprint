@@ -40,7 +40,7 @@ contracts/
 
 The templates use an example `projects` domain showing `exists`, `partial` and `proposed` operations and an SSE stream. Replace the example entirely.
 
-Operation IDs follow `<domain>.<verb_object>` (`runs.get_status`), the same IDs used by `ds.call`, `contract-meta.js`, traceability and the implementation plan. Never rename an ID after P7 without updating every reference; the lint will catch the stale ones.
+Operation IDs follow `<domain>.<verb_object>` (`projects.get`), the same IDs used by `ds.call`, `contract-meta.js`, traceability and the implementation plan. Never rename an ID after P7 without updating every reference; the lint will catch the stale ones.
 
 ## 3. Extensions
 
@@ -50,7 +50,7 @@ Every operation carries these fields. `x-status`, `x-ui` and `x-req` also go on 
 |---|---|---|
 | `x-status` | `exists` · `partial` · `proposed` · `deprecated` | Required. `deprecated` also sets `deprecated: true`. |
 | `x-gaps` | `[GAP-B04, …]` | Required for `partial` and `proposed` |
-| `x-source` | `src/api/runs.py:212` | Required for `exists` and `partial`: real `file:line` of the handler. Never leave a seed placeholder. |
+| `x-source` | `src/api/projects.py:212` | Required for `exists` and `partial`: real `file:line` of the handler. Never leave a seed placeholder. |
 | `x-ui` | `[SCR-07, CMP-report-pill]` | Consumers in the spec and prototype |
 | `x-req` | `[FR-008]` | Requirements served |
 | `x-client` | `{kind: query\|mutation\|stream, cacheKey, staleMs, retry, invalidates, timeoutMs}` | Client policy for production |

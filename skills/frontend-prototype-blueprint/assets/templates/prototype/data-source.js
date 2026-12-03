@@ -34,7 +34,7 @@ const state = {
 };
 
 export const handlers = {
-  // 'runs.get_status': ({ params, db }) => db.runs[params.run_id].status,
+  // 'projects.get': ({ params, db }) => db.projects[params.project_id],
 };
 
 const clone = typeof structuredClone === 'function'

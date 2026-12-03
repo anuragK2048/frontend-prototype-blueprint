@@ -20,7 +20,7 @@ Complete and polish every screen in `spec/04-feature-specs.md` as a mock-data pr
 
 | Owner | Files | Screens / responsibility |
 |---|---|---|
-| {{screen-group owner, e.g. "live run"}} | {{screens/run.js, styles/run.css}} | {{SCR-04, SCR-05}} |
+| {{screen-group owner, e.g. "project detail"}} | {{screens/project.js, styles/project.css}} | {{SCR-04, SCR-05}} |
 | visual system | `styles/tokens.css`, `styles/base.css` | tokens, components, themes, density, responsive, print |
 | visualisation | {{viz/*.js, styles/viz.css}} | {{graph/chart components}} |
 | data + simulator | `data/fixtures/*`, `data/builders.js`, `data/simulator.js` | scenarios, coherent fixtures, realtime envelopes |

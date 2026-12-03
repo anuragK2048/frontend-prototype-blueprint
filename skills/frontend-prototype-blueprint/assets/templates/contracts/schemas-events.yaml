@@ -13,7 +13,7 @@ EventEnvelope:
 ProjectUpdatedPayload:
   x-event: PROJECT_UPDATED
   x-status: exists
-  x-ui: [SCR-02, CMP-run-header]
+  x-ui: [SCR-02, CMP-project-header]
   type: object
   required: [project_id, status]
   properties:

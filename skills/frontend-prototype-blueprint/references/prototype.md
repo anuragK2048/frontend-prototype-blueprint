@@ -46,8 +46,8 @@ prototype/
 ## 3. The data-source seam (`assets/templates/prototype/data-source.js`)
 
 - `ds.call(operationId, params)`: resolves with the response body exactly as the contract defines it, or rejects with the contract's error envelope.
-- `ds.subscribe(name, params, fn)`: returns an unsubscribe function. `name` is an event or stream ID, and `params` filter delivery (e.g. by `run_id`).
-- **Always pass literal IDs** (`ds.call('runs.get_status', …)`). The lint can only check literals, and it warns on computed IDs.
+- `ds.subscribe(name, params, fn)`: returns an unsubscribe function. `name` is an event or stream ID, and `params` filter delivery (e.g. by `project_id`).
+- **Always pass literal IDs** (`ds.call('projects.get', …)`). The lint can only check literals, and it warns on computed IDs.
 - **Modes:**
   - `target` (default): every operation works, including `proposed` ones, so the intended UX is demonstrable.
   - `current-backend`: `proposed` operations reject with `501 NOT_IMPLEMENTED` plus the gap IDs, `partial` operations drop their `partialOmit` fields, and proposed events are not delivered. This shows the interim fallbacks the spec promises.
@@ -111,7 +111,7 @@ Keep it behind one flag or file, outside the production component tree. It must 
 
 | Owner | Builds |
 |---|---|
-| Screen-group owners (2–3) | e.g. "chat + plan + settings", "live run + logs + costs", "report + detail views" |
+| Screen-group owners (2–3) | e.g. "list + filters + search", "detail + live activity", "reports + settings" |
 | Visual system | Tokens, components, themes, density, responsive, print |
 | Complex visualisation | Graphs and charts behind `create(el, data, opts)` returning `{update(delta), destroy()}` |
 | Mock data and simulator | Fixtures, builders, simulator (merge into a screen owner on small projects) |

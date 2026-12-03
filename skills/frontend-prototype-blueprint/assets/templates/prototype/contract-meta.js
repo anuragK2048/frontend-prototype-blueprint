@@ -5,12 +5,12 @@
 // gaps: real IDs from gaps.md (the lint fails on GAP IDs that are not defined there).
 
 export const OPERATIONS = {
-  // 'runs.get_status': { method: 'GET', path: '/api/v1/runs/{run_id}/status', status: 'exists', gaps: [] },
-  // 'runs.list':       { method: 'GET', path: '/api/v1/runs', status: 'proposed', gaps: ['<GAP id>'] },
-  // 'runs.get_report': { method: 'GET', path: '/api/v1/runs/{run_id}/report', status: 'partial',
-  //                      gaps: ['<GAP id>'], partialOmit: ['findings[].finding_index', 'findings[].linked_claims'] },
+  // 'projects.list':        { method: 'GET', path: '/api/v1/projects', status: 'proposed', gaps: ['<GAP id>'] },
+  // 'projects.get':         { method: 'GET', path: '/api/v1/projects/{project_id}', status: 'partial',
+  //                           gaps: ['<GAP id>'], partialOmit: ['latest_activity'] },
+  // 'projects.get_members': { method: 'GET', path: '/api/v1/projects/{project_id}/members', status: 'exists', gaps: [] },
 };
 
 export const EVENTS = {
-  // 'TRACE_SPAN_EVENT': { stream: 'runs.stream_telemetry', status: 'exists' },
+  // 'PROJECT_UPDATED': { stream: 'projects.stream_events', status: 'exists' },
 };
