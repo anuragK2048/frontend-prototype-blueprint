@@ -9,20 +9,24 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
+        # 3.9 is the minimum in SKILL.md `compatibility`. actions/setup-python has no 3.9
+        # build for newer Ubuntu runners, so Python comes from uv (python-build-standalone).
         python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
+          activate-environment: true
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Show Python version
+        run: python3 --version
       - name: Validate against the Agent Skills spec
         if: matrix.python == '3.12'
-        run: |
-          pip install skills-ref
-          agentskills validate skills/frontend-prototype-blueprint
+        run: uvx --from skills-ref agentskills validate skills/frontend-prototype-blueprint
       - name: Smoke-test scripts and templates
         run: ./tests/smoke.sh
