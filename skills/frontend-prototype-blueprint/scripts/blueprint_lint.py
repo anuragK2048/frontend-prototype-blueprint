@@ -177,7 +177,7 @@ def check_links(root: Path, rep: Report, phase: int = 8) -> None:
                 targets.append(unquote(m.group(1)))
             for target in targets:
                 if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("//"):
-                    continue  # external (http:, mailto:, t3-thread:, file: ...)
+                    continue  # external or app-specific scheme (http:, mailto:, file: ...)
                 path_part, _, anchor = target.partition("#")
                 path_part = path_part.split("?", 1)[0]
                 dest = md if not path_part else (md.parent / path_part).resolve()

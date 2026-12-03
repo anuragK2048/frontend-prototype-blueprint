@@ -1,0 +1,28 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate against the Agent Skills spec
+        if: matrix.python == '3.12'
+        run: |
+          pip install skills-ref
+          agentskills validate skills/frontend-prototype-blueprint
+      - name: Smoke-test scripts and templates
+        run: ./tests/smoke.sh
