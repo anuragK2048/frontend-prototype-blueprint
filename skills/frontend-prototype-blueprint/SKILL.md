@@ -13,7 +13,7 @@ This skill produces a **blueprint**: documents plus a runnable mock-data prototy
 
 **Paths:**
 - `<skill-dir>` is the folder containing this SKILL.md. `<root>` is the blueprint root (default `<repo>/docs/blueprint`).
-- Paths starting with `references/`, `briefs/`, `assets/`, `scripts/` or `evals/` are relative to `<skill-dir>`. Every other relative path is relative to `<root>`.
+- Paths starting with `references/`, `briefs/`, `assets/` or `scripts/` are relative to `<skill-dir>`. Every other relative path is relative to `<root>`.
 
 **Terms:**
 - **Phase** P0–P8 is a workflow step.
@@ -220,4 +220,3 @@ Exit codes: 0 ok, 1 lint errors, 2 bad arguments, 3 internal error. Use `--stric
 | `scripts/openapi_to_inventory.py` | P1/P7, when the backend can export OpenAPI |
 | `scripts/screenshot_index.py` | P3 (INDEX.md skeletons, contact sheets) |
 | `scripts/contrast_check.py` | P2/P5, WCAG contrast of colour tokens |
-| `evals/trigger-queries.md` | Only when testing or tuning this skill's description (not needed at runtime) |
