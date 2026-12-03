@@ -20,6 +20,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           activate-environment: true
+          # Stdlib-only scripts: nothing to cache, and an empty cache dir fails the post step.
+          enable-cache: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
