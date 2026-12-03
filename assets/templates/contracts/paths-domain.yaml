@@ -1,0 +1,67 @@
+# paths/<domain>.yaml: path items keyed by a short name and referenced from openapi.yaml.
+# EXAMPLE domain "projects" showing the three lifecycle states. Replace with real operations.
+projects_collection:
+  get:
+    operationId: projects.list
+    tags: [projects]
+    summary: List the caller's projects (paged)
+    x-status: proposed
+    x-gaps: [GAP-B01]
+    x-ui: [SCR-01, CMP-history-sidebar]
+    x-req: [FR-001]
+    x-client: {kind: query, cacheKey: [projects, list], staleMs: 30000, retry: true, invalidates: []}
+    x-fallback: "Use the existing title-only list and hide status chips until GAP-B01 closes."
+    parameters:
+      - {name: cursor, in: query, required: false, schema: {type: string}}
+      - {name: limit, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+    responses:
+      "200":
+        description: One page of projects
+        content:
+          application/json:
+            schema: {$ref: "../schemas/projects.yaml#/ProjectPage"}
+            example: {items: [{id: "7d1e6c1e-0000-4000-8000-000000000001", title: "Example", status: active, updated_at: "2026-01-01T00:00:00Z"}], next_cursor: null}
+      "401": {$ref: "../openapi.yaml#/components/responses/Error"}
+
+projects_item:
+  get:
+    operationId: projects.get
+    tags: [projects]
+    summary: Get one project with its latest run summary
+    x-status: partial
+    x-source: "{{src/path/to/router.py:LINE}}"
+    x-gaps: [GAP-B02]
+    x-notes: "Exists today without `latest_run`; add `latest_run` (nullable RunSummary)."
+    x-ui: [SCR-02, CMP-run-header]
+    x-client: {kind: query, cacheKey: [projects, "{project_id}"], staleMs: 15000, retry: true, invalidates: []}
+    x-fallback: "Resolve the run id from the client cache; show 'run link unavailable' otherwise."
+    parameters:
+      - {name: project_id, in: path, required: true, schema: {type: string, format: uuid}}
+    responses:
+      "200":
+        description: The project
+        content:
+          application/json:
+            schema: {$ref: "../schemas/projects.yaml#/Project"}
+      "404": {$ref: "../openapi.yaml#/components/responses/Error"}
+
+projects_events:
+  get:
+    operationId: projects.stream_events
+    tags: [projects]
+    summary: Server-sent event stream for one project (resumable with Last-Event-ID)
+    x-status: exists
+    x-source: "{{src/path/to/stream.py:LINE}}"
+    x-ui: [SCR-02]
+    x-client: {kind: stream, cacheKey: [projects, "{project_id}", events], retry: true, invalidates: [[projects, "{project_id}"]]}
+    parameters:
+      - {name: project_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: Last-Event-ID, in: header, required: false, schema: {type: string}}
+    responses:
+      "200":
+        description: >-
+          text/event-stream; each frame is `id: <seq>`, `event: <type>`, `data: <EventEnvelope JSON>`.
+          On OpenAPI 3.2 tooling use `itemSchema` instead of `schema`.
+        content:
+          text/event-stream:
+            schema: {$ref: "../schemas/events.yaml#/EventEnvelope"}

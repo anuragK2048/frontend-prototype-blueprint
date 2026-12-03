@@ -1,0 +1,27 @@
+# Use ONLY for WebSocket or message-broker transports (model SSE in OpenAPI instead).
+# Message keys = wire event names (referenced by ds.subscribe and traceability). EXAMPLE: replace.
+asyncapi: 3.0.0
+info:
+  title: "{{PROJECT_NAME}} realtime"
+  version: "0.1.0"
+servers:
+  local:
+    host: "{{localhost:8080}}"
+    protocol: ws
+channels:
+  projectEvents:
+    address: /ws/projects/{project_id}
+    parameters:
+      project_id:
+        description: Project UUID
+    messages:
+      PROJECT_UPDATED:
+        payload:
+          $ref: "./schemas/events.yaml#/ProjectUpdatedPayload"
+operations:
+  projects.receive_events:
+    action: receive
+    channel:
+      $ref: "#/channels/projectEvents"
+    messages:
+      - $ref: "#/channels/projectEvents/messages/PROJECT_UPDATED"

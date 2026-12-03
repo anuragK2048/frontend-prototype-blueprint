@@ -1,0 +1,39 @@
+# Root of the frontend-driven contract. Domain path items live in paths/<domain>.yaml, schemas in
+# schemas/<domain>.yaml. Bundle into one file for tools that do not follow file $refs.
+# Every operation carries x-status (exists | partial | proposed | deprecated); partial/proposed also
+# carry x-gaps. The "projects" entries are an EXAMPLE domain: replace them.
+openapi: 3.1.0
+info:
+  title: "{{PROJECT_NAME}} API (frontend-driven contract)"
+  version: "0.1.0"
+  description: >-
+    Produced with the frontend-prototype-blueprint skill. Describes what the production UI needs,
+    marks what the current backend provides (exists/partial) and specifies what must be added
+    (proposed). Gap IDs refer to ../gaps.md; x-ui IDs refer to spec/04 and the prototype.
+servers:
+  - url: "{{BASE_URL e.g. http://localhost:8080}}"
+tags:
+  - name: projects
+    description: "{{domain description}}"
+security:
+  - cookieAuth: []
+paths:
+  /api/v1/projects:
+    $ref: "./paths/projects.yaml#/projects_collection"
+  /api/v1/projects/{project_id}:
+    $ref: "./paths/projects.yaml#/projects_item"
+  /api/v1/projects/{project_id}/events:
+    $ref: "./paths/projects.yaml#/projects_events"
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: "{{session cookie name}}"
+  responses:
+    Error:
+      description: Error envelope (mirror the backend's real error shape exactly)
+      content:
+        application/json:
+          schema:
+            $ref: "./schemas/common.yaml#/ErrorResponse"

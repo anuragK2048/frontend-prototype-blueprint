@@ -1,0 +1,20 @@
+# schemas/common.yaml: shared schemas. Replace ErrorResponse with the backend's REAL error envelope.
+ErrorResponse:
+  type: object
+  required: [error_code, message]
+  properties:
+    error_code: {type: string, description: "Machine-readable code, e.g. VALIDATION_ERROR"}
+    message: {type: string}
+    details:
+      description: "Field errors (list) or structured context (object)"
+      anyOf:
+        - type: array
+          items:
+            type: object
+            required: [message]
+            properties:
+              field: {type: [string, "null"]}
+              message: {type: string}
+        - {type: object, additionalProperties: true}
+        - {type: "null"}
+    timestamp: {type: string, format: date-time}

@@ -1,0 +1,29 @@
+# schemas/events.yaml: realtime envelope + one payload schema per event type (x-event = wire name).
+# The prototype simulator and the production stream must emit exactly this envelope. EXAMPLE: replace.
+EventEnvelope:
+  type: object
+  required: [v, seq, type, ts, payload]
+  properties:
+    v: {type: integer, const: 1, description: "Envelope version"}
+    seq: {type: integer, minimum: 1, description: "Monotonic per stream; equals the SSE id; resume cursor"}
+    type: {type: string, description: "One of the x-event names below"}
+    ts: {type: string, format: date-time}
+    scope: {type: object, additionalProperties: true, description: "Routing context (ids of parent entities)"}
+    payload: {type: object, description: "One of the payload schemas below, selected by `type`"}
+ProjectUpdatedPayload:
+  x-event: PROJECT_UPDATED
+  x-status: exists
+  x-ui: [SCR-02, CMP-run-header]
+  type: object
+  required: [project_id, status]
+  properties:
+    project_id: {type: string, format: uuid}
+    status: {$ref: "./projects.yaml#/ProjectStatus"}
+StreamEnd:
+  x-event: STREAM_END
+  x-status: exists
+  description: "Control frame: the stream is complete; clients stop reconnecting"
+  type: object
+  required: [seq]
+  properties:
+    seq: {type: integer}
